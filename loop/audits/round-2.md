@@ -1,4 +1,4 @@
-# Round 2 audit (independent auditor, worktree at d9cb8f8)
+# Round 2 audit (independent auditor, worktree at c2fd1fc)
 
 Saved by the loop from the auditor's returned report (subagents may not write files).
 

@@ -1,4 +1,4 @@
-# Round 3 audit (final round; independent auditor, worktree at cc620ef)
+# Round 3 audit (final round; independent auditor, worktree at 9a7dbc9)
 
 Saved by the loop from the auditor's returned report.
 

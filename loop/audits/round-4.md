@@ -1,4 +1,4 @@
-# Round 4 audit (independent auditor, worktree at 38f8c8e, plus the live site)
+# Round 4 audit (independent auditor, worktree at c6ec856, plus the live site)
 
 Saved by the loop from the auditor's returned report.
 

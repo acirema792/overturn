@@ -89,7 +89,7 @@
   {
    "round": 1,
    "finding": "F1",
-   "action": "verifier REJECT: build red at 6d07a50 (unused test imports); fixed by later commit f754427; logic approved",
+   "action": "verifier REJECT: build red at 14ed98d (unused test imports); fixed by later commit b55f8fb; logic approved",
    "outcome": "failure",
    "error": "build red at intermediate commit"
   },
@@ -179,7 +179,7 @@
   {
    "round": 1,
    "finding": "F14",
-   "action": "verifier REJECT: playwright not in package.json; pinned playwright 1.63.0 (c65b656); e2e passes without NODE_PATH",
+   "action": "verifier REJECT: playwright not in package.json; pinned playwright 1.63.0 (100d65a); e2e passes without NODE_PATH",
    "outcome": "success"
   },
   {
@@ -463,35 +463,35 @@
   {
    "round": 5,
    "finding": "R5-PDF",
-   "action": "c4215c6: open a PDF, text read on the device with pdf.js (lazy-loaded); unit test + e2e check with no off-origin request",
+   "action": "469ccaf: open a PDF, text read on the device with pdf.js (lazy-loaded); unit test + e2e check with no off-origin request",
    "outcome": "success",
-   "note": "verifier pass 1: 638e6d9 APPROVED; c4215c6, 0bdbfc0, df97251 REJECTED (defects fixed in K1-K9); e0e995a ESCALATED (claims, fixed in K8)"
+   "note": "verifier pass 1: eb843c7 APPROVED; 469ccaf, 78b6d0b, 277f9c3 REJECTED (defects fixed in K1-K9); 6b4fb6c ESCALATED (claims, fixed in K8)"
   },
   {
    "round": 5,
    "finding": "R5-ES",
-   "action": "638e6d9 + 0bdbfc0: English/Espa\u00f1ol UI; explanation in Spanish, appeal letter in English; gate passes for all 24 letters with the Spanish prompt; e2e check; nav wraps at 390px; gate memo depends on lang",
+   "action": "eb843c7 + 78b6d0b: English/Espa\u00f1ol UI; explanation in Spanish, appeal letter in English; gate passes for all 24 letters with the Spanish prompt; e2e check; nav wraps at 390px; gate memo depends on lang",
    "outcome": "success",
-   "note": "verifier pass 1: 638e6d9 APPROVED; c4215c6, 0bdbfc0, df97251 REJECTED (defects fixed in K1-K9); e0e995a ESCALATED (claims, fixed in K8)"
+   "note": "verifier pass 1: eb843c7 APPROVED; 469ccaf, 78b6d0b, 277f9c3 REJECTED (defects fixed in K1-K9); 6b4fb6c ESCALATED (claims, fixed in K8)"
   },
   {
    "round": 5,
    "finding": "R5-DOCS",
-   "action": "df97251 + e0e995a: architecture SVG, screenshots from the real build (rules-only), docs updated with PDF/Spanish, tests 263 + 9 e2e",
+   "action": "277f9c3 + 6b4fb6c: architecture SVG, screenshots from the real build (rules-only), docs updated with PDF/Spanish, tests 263 + 9 e2e",
    "outcome": "success",
-   "note": "verifier pass 1: 638e6d9 APPROVED; c4215c6, 0bdbfc0, df97251 REJECTED (defects fixed in K1-K9); e0e995a ESCALATED (claims, fixed in K8)"
+   "note": "verifier pass 1: eb843c7 APPROVED; 469ccaf, 78b6d0b, 277f9c3 REJECTED (defects fixed in K1-K9); 6b4fb6c ESCALATED (claims, fixed in K8)"
   },
   {
    "round": 5,
    "finding": "K1",
-   "action": "54dd8fa Spanish deadline sentence branches on the window",
+   "action": "ec9f12c Spanish deadline sentence branches on the window",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
   {
    "round": 5,
    "finding": "K2",
-   "action": "d2e1483 PDF ledger row kept; >20-page notice",
+   "action": "aaa39b9 PDF ledger row kept; >20-page notice",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
@@ -505,143 +505,143 @@
   {
    "round": 5,
    "finding": "K4",
-   "action": "fec6e7e PDF error kinds, translated, task destroyed on failure",
+   "action": "2844260 PDF error kinds, translated, task destroyed on failure",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
   {
    "round": 5,
    "finding": "K5",
-   "action": "0571418 no English on the Spanish flow (noteEs, footer, banner, samples)",
+   "action": "ee25024 no English on the Spanish flow (noteEs, footer, banner, samples)",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
   {
    "round": 5,
    "finding": "K6",
-   "action": "220870d Nano en+es outputs only in Spanish mode; serviceDenied English",
+   "action": "5c230f8 Nano en+es outputs only in Spanish mode; serviceDenied English",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
   {
    "round": 5,
    "finding": "K7",
-   "action": "03bee59 note when result language differs after a switch",
+   "action": "a839354 note when result language differs after a switch",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
   {
    "round": 5,
    "finding": "K9",
-   "action": "8e434f5 Spanish-mode note: letters expected in English",
+   "action": "024bed7 Spanish-mode note: letters expected in English",
    "outcome": "success",
    "note": "verifier pass 2: APPROVED"
   },
   {
    "round": 5,
    "finding": "K8",
-   "action": "ebcf0b4 claims scoped; counts 267 + 9 e2e",
+   "action": "4f03cf6 claims scoped; counts 267 + 9 e2e",
    "outcome": "success",
-   "note": "verifier pass 2: ESCALATE_HUMAN (final published claims are the person's call); R3 wording follow-up in e8b0a98"
+   "note": "verifier pass 2: ESCALATE_HUMAN (final published claims are the person's call); R3 wording follow-up in f38126d"
   },
   {
    "round": 5,
    "finding": "R1",
-   "action": "47df745 evidence checklist stays in the result language after a switch",
+   "action": "a113c2f evidence checklist stays in the result language after a switch",
    "outcome": "success"
   },
   {
    "round": 5,
    "finding": "R3",
-   "action": "e8b0a98 \"letter stays English\" scoped to match CLAIMS.md",
+   "action": "f38126d \"letter stays English\" scoped to match CLAIMS.md",
    "outcome": "success"
   },
   {
    "round": 5,
    "finding": "J1",
-   "action": "deployed e8b0a98 to GitHub Pages; live check: PDF read with 0 off-origin requests, gate passes, PDF ledger row, Spanish flow with English letter, 0 page errors",
+   "action": "deployed f38126d to GitHub Pages; live check: PDF read with 0 off-origin requests, gate passes, PDF ledger row, Spanish flow with English letter, 0 page errors",
    "outcome": "success"
   },
   {
    "round": 6,
    "finding": "L1",
-   "action": "45acda9 reading rows first in the ledger",
+   "action": "4a902c4 reading rows first in the ledger",
    "outcome": "success",
-   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 45acda9 REJECTED for L3 (wrong code on multi-code letters) and bundling"
+   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 4a902c4 REJECTED for L3 (wrong code on multi-code letters) and bundling"
   },
   {
    "round": 6,
    "finding": "L2",
-   "action": "45acda9 fill-in-blanks note",
+   "action": "4a902c4 fill-in-blanks note",
    "outcome": "success",
-   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 45acda9 REJECTED for L3 (wrong code on multi-code letters) and bundling"
+   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 4a902c4 REJECTED for L3 (wrong code on multi-code letters) and bundling"
   },
   {
    "round": 6,
    "finding": "L3",
-   "action": "45acda9 rules-only serviceDenied = first CPT/HCPCS code",
+   "action": "4a902c4 rules-only serviceDenied = first CPT/HCPCS code",
    "outcome": "success",
-   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 45acda9 REJECTED for L3 (wrong code on multi-code letters) and bundling"
+   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 4a902c4 REJECTED for L3 (wrong code on multi-code letters) and bundling"
   },
   {
    "round": 6,
    "finding": "L4",
-   "action": "45acda9 photo error period",
+   "action": "4a902c4 photo error period",
    "outcome": "success",
-   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 45acda9 REJECTED for L3 (wrong code on multi-code letters) and bundling"
+   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 4a902c4 REJECTED for L3 (wrong code on multi-code letters) and bundling"
   },
   {
    "round": 6,
    "finding": "L6",
-   "action": "45acda9 visible photo-disabled hint",
+   "action": "4a902c4 visible photo-disabled hint",
    "outcome": "success",
-   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 45acda9 REJECTED for L3 (wrong code on multi-code letters) and bundling"
+   "note": "verifier pass 3: L1, L2, L4, L6 checked OK; 4a902c4 REJECTED for L3 (wrong code on multi-code letters) and bundling"
   },
   {
    "round": 6,
    "finding": "L5",
-   "action": "4c2abb1 counts 270 + 9 e2e; six rounds",
+   "action": "3726240 counts 270 + 9 e2e; six rounds",
    "outcome": "success",
    "note": "verifier pass 3: APPROVED"
   },
   {
    "round": 6,
    "finding": "L3",
-   "action": "attempt 2 (ae92ff3): code only when exactly one distinct code; skip codes inside identifiers",
+   "action": "attempt 2 (9395c8e): code only when exactly one distinct code; skip codes inside identifiers",
    "outcome": "success",
-   "note": "verifier pass 4: APPROVED; 45acda9+ae92ff3 approvable as the change set"
+   "note": "verifier pass 4: APPROVED; 4a902c4+9395c8e approvable as the change set"
   },
   {
    "round": 6,
    "finding": "L3",
-   "action": "attempt 3 (5a1f50c): hardening from verifier pass 4: any code overlapping an identifier -> no code",
+   "action": "attempt 3 (abb804e): hardening from verifier pass 4: any code overlapping an identifier -> no code",
    "outcome": "success",
    "note": "suggested by the verifier; tests 272, e2e 9, eval unchanged"
   },
   {
    "round": 6,
    "finding": "deploy",
-   "action": "deployed 5a1f50c; live: PDF 0 off-origin requests, gate passes, Spanish flow with English letter, 0 page errors",
+   "action": "deployed abb804e; live: PDF 0 off-origin requests, gate passes, Spanish flow with English letter, 0 page errors",
    "outcome": "success"
   },
   {
    "round": 6,
    "finding": "J3-ES",
-   "action": "attempt 1 (6b62b3c, 0aa73c4): additive Spanish rules + docs",
+   "action": "attempt 1 (0b475d0, 8c2356d): additive Spanish rules + docs",
    "outcome": "failure",
    "note": "verifier pass 5: REJECTED (English \"Sr.\" changed; Spanish windows misread)"
   },
   {
    "round": 6,
    "finding": "J3-ES",
-   "action": "attempt 2 (3a58f5b, c967c58): Sr. scoped, plan timeline/third party skipped, sesenta (60), service dates, plan individual",
+   "action": "attempt 2 (2863198, 7c958b9): Sr. scoped, plan timeline/third party skipped, sesenta (60), service dates, plan individual",
    "outcome": "failure",
    "note": "verifier pass 6: REJECTED (\"Usted o su m\u00e9dico\u2026\" window dropped)"
   },
   {
    "round": 6,
    "finding": "J3-ES",
-   "action": "attempt 3 (753a35c, f7aaac3): third-party skip scoped, recibir\u00e1 narrowed, recibimos-date skipped",
+   "action": "attempt 3 (5c9226d, 1e100eb): third-party skip scoped, recibir\u00e1 narrowed, recibimos-date skipped",
    "outcome": "success",
    "note": "verifier pass 7: APPROVED; eval identical, English unchanged except letters with Spanish words; no later-deadline misreads"
   }
