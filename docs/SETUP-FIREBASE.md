@@ -1,14 +1,14 @@
 # Set up Firebase for Overturn (about 10 minutes, free plan)
 
 You need: a Google account, and an **empty** public GitHub repo `acirema792/overturn` (step 0).
-Send Claude the three things marked **SEND** at the end. Never send a password or a secret key.
+Keep the three things marked **SEND** for the build configuration (see the end). Never send a password or a secret key.
 
 ## 0. GitHub repo (30 seconds)
 
 1. Open https://github.com/new
 2. Repository name: `overturn` · Visibility: **Public**
 3. Leave **all** "Initialize this repository with" boxes **unticked** (no README, no .gitignore, no license)
-4. Click **Create repository**. Done. Claude pushes everything else.
+4. Click **Create repository**. Done.
 
 ## 1. Create the Firebase project
 
@@ -30,7 +30,7 @@ Send Claude the three things marked **SEND** at the end. Never send a password o
 2. Scroll to **Your apps** → click the **Web** icon `</>`.
 3. App nickname: `overturn` · do **not** tick "Firebase Hosting" → **Register app**.
 4. You'll see a code block with `const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", storageBucket: "...", messagingSenderId: "...", appId: "..." };`
-5. **SEND #1:** copy that whole `firebaseConfig = { … }` block to Claude.
+5. **SEND #1:** copy that whole `firebaseConfig = { … }` block into `.env.production.local` (see `.env.example`).
    It is **not** a secret: it only names the project. App Check (next step) stops other sites from using it.
 
 ## 4. Create a reCAPTCHA Enterprise key (Google Cloud Fraud Defense)
@@ -42,13 +42,13 @@ reCAPTCHA "Classic" (v3) is deprecated in Firebase App Check; use Enterprise.
    **Security → reCAPTCHA (Fraud Defense) → Create key**: type **Website**, domain **`acirema792.github.io`**,
    no checkbox challenge (score-based) → Create.
 3. Paste the **site key** into the Firebase App Check panel → **Save**.
-4. **SEND #2:** the site key to Claude (it's public: it goes into the web page). There is no secret key to paste for Enterprise.
+4. **SEND #2:** the site key into `.env.production.local` (it's public: it goes into the web page). There is no secret key to paste for Enterprise.
 
 ## 5. App Check checks
 
 1. **Apps** tab: the web app row shows **reCAPTCHA Enterprise** as registered.
-2. ⋮ → **Manage debug tokens** → **Add debug token** (optional, only for Claude's scripted tests):
-   - Name: `claude-live-test`, Value: the token Claude gives you **in chat** (never commit it). **Delete it after judging ends, Dec 16.**
+2. ⋮ → **Manage debug tokens** → **Add debug token** (optional, only for scripted tests):
+   - Name: `live-test`, Value: the debug token printed by a local debug build (never commit it). **Delete it after judging ends, Dec 16.**
 3. **APIs** tab: **Firebase AI Logic** should say **Enforced**.
 
 ## 6. (Optional) Remote Config
@@ -56,7 +56,7 @@ reCAPTCHA "Classic" (v3) is deprecated in Firebase App Check; use Enterprise.
 Overturn works with built-in defaults. To change the cloud model or the letter length later:
 **Run → Remote Config** → add parameters `cloud_model` (string, e.g. `gemini-3.5-flash-lite`) and `appeal_word_limit` (number, 150–800) → **Publish**.
 
-## What to send Claude
+## What goes into the build configuration
 
 | # | What | Secret? |
 |---|---|---|

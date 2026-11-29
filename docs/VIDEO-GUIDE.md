@@ -18,7 +18,7 @@ Every sample letter is synthetic.
 - Benchmark tab (open it in a separate browser tab): https://acirema792.github.io/overturn/#/benchmark
 - Code: https://github.com/acirema792/overturn
 
-**Files from Claude** (in the video kit zip): `overturn-title.mp4` (opening card), `overturn-end.mp4`
+**Files in the video kit**: `overturn-title.mp4` (opening card), `overturn-end.mp4`
 (closing card) and `sample-letter-specialty-drug.pdf` (a synthetic letter for the PDF scene).
 
 ---
@@ -40,20 +40,20 @@ more than 4 GB of video memory, or 16 GB of RAM**, plus about **22 GB of free di
      medically necessary"**, then **Download Gemini Nano (once), then read**. Wait (often 5 to 20 minutes)
      until the pill turns green. Then click **Start over**.
    - **"Gemini Nano not available in this browser"**: this computer isn't eligible. Open
-     `chrome://on-device-internals` and send Claude a screenshot.
+     `chrome://on-device-internals` and take a screenshot of it.
 5. Check the cloud too: there must be a blue **"Cloud: gemini-3.5-flash-lite"** pill and **no** orange
    **"Cloud blocked in this browser"** pill. (If you see "blocked": no VPN, no incognito, use a normal profile.)
 
-### A2. Run the Gemini Nano benchmark (about 5 minutes; send the result to Claude)
+### A2. Run the Gemini Nano benchmark (about 5 minutes)
 1. Open a **new browser tab** (Ctrl+T on Windows, Cmd+T on Mac) and go to
    **https://acirema792.github.io/overturn/#/benchmark**.
 2. Click **Run with Gemini Nano (on this device)**. Wait until both tables appear (a few minutes).
-3. Click **Download results (JSON)**. Keep the file and send it to Claude later.
+3. Click **Download results (JSON)**. Keep the file: its numbers go into BENCHMARK-RESULTS.md.
 4. **Leave this tab open and don't click another menu in it:** the results disappear if you navigate away.
    You'll film it in scene 11.
 5. Write down the Chrome version (`chrome://version`, first line) and the computer model.
 
-### A3. Take the ledger screenshot (2 minutes; send it to Claude)
+### A3. Take the ledger screenshot (2 minutes)
 1. In the **first tab** (Appeal), click the MRI sample → **Read it on this device** → **Send the hidden
    version to Gemini**. Wait for **"Your appeal letter"**.
 2. Scroll to **Privacy ledger**. It should show **Find personal details** and **Read the denial** as
@@ -218,4 +218,4 @@ of scene 10. Never cut scenes 4, 6 or 9.
    Built for #BuildHybridAI 2026. All sample letters are synthetic. Not legal or medical advice.
    ```
 4. **Audience:** "No, it's not made for kids". **Visibility: Public**. **Publish**.
-5. Copy the link (`https://youtu.be/...`) and send it to Claude.
+5. Copy the link (`https://youtu.be/...`) for README.md and Devpost.
