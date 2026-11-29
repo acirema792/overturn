@@ -1,0 +1,540 @@
+[
+  {
+    "label": "Rules + Gemini Nano (on-device): tuning set",
+    "cases": 16,
+    "identifiers": 95,
+    "leakedBaseline": 95,
+    "leaked": 0,
+    "casesWithLeak": 0,
+    "keepTotal": 57,
+    "lost": 0,
+    "gateBlocked": 0,
+    "deadlineOk": 16,
+    "categoryOk": 16,
+    "results": [
+      {
+        "id": "C01",
+        "title": "Employer plan, MRI denied as not medically necessary",
+        "leaked": [],
+        "identifiers": 10,
+        "lost": [],
+        "keep": 5,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-04-26",
+          "got": "2027-04-26",
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 95745
+      },
+      {
+        "id": "C02",
+        "title": "Marketplace plan, specialty drug needs step therapy",
+        "leaked": [],
+        "identifiers": 6,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-01",
+          "got": "2027-05-01",
+          "ok": true
+        },
+        "category": {
+          "expected": "step_therapy",
+          "got": "step_therapy",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 50045
+      },
+      {
+        "id": "C03",
+        "title": "Medicare Advantage, skilled nursing days cut short",
+        "leaked": [],
+        "identifiers": 8,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-01-10",
+          "got": "2027-01-10",
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 51180
+      },
+      {
+        "id": "C04",
+        "title": "Medicaid managed care, out-of-network surgeon",
+        "leaked": [],
+        "identifiers": 7,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2026-12-29",
+          "got": "2026-12-29",
+          "ok": true
+        },
+        "category": {
+          "expected": "out_of_network",
+          "got": "out_of_network",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 65617
+      },
+      {
+        "id": "C05",
+        "title": "Employer plan, no prior authorization for ER follow-up",
+        "leaked": [],
+        "identifiers": 7,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-08",
+          "got": "2027-05-08",
+          "ok": true
+        },
+        "category": {
+          "expected": "prior_authorization",
+          "got": "prior_authorization",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 45989
+      },
+      {
+        "id": "C06",
+        "title": "Marketplace plan, experimental cancer test",
+        "leaked": [],
+        "identifiers": 7,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-11",
+          "got": "2027-05-11",
+          "ok": true
+        },
+        "category": {
+          "expected": "experimental",
+          "got": "experimental",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 45431
+      },
+      {
+        "id": "C07",
+        "title": "Employer plan, physical therapy visit limit",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-04",
+          "got": "2027-05-04",
+          "ok": true
+        },
+        "category": {
+          "expected": "not_covered",
+          "got": "not_covered",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 39411
+      },
+      {
+        "id": "C08",
+        "title": "Hospital bill, coding error",
+        "leaked": [],
+        "identifiers": 7,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-04-29",
+          "got": "2027-04-29",
+          "ok": true
+        },
+        "category": {
+          "expected": "coding_or_billing",
+          "got": "coding_or_billing",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 48729
+      },
+      {
+        "id": "C09",
+        "title": "Medicare Advantage, wheelchair with stated 65-day window",
+        "leaked": [],
+        "identifiers": 4,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-01-07",
+          "got": "2027-01-07",
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 41008
+      },
+      {
+        "id": "C10",
+        "title": "Employer plan, out-of-network anesthesiologist (surprise bill)",
+        "leaked": [],
+        "identifiers": 8,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-09",
+          "got": "2027-05-09",
+          "ok": true
+        },
+        "category": {
+          "expected": "out_of_network",
+          "got": "out_of_network",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 49825
+      },
+      {
+        "id": "C11",
+        "title": "Marketplace plan, fertility medication excluded",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-12",
+          "got": "2027-05-12",
+          "ok": true
+        },
+        "category": {
+          "expected": "not_covered",
+          "got": "not_covered",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 38193
+      },
+      {
+        "id": "C12",
+        "title": "Medicaid, prior auth for insulin pump",
+        "leaked": [],
+        "identifiers": 5,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-01-01",
+          "got": "2027-01-01",
+          "ok": true
+        },
+        "category": {
+          "expected": "prior_authorization",
+          "got": "prior_authorization",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 39719
+      },
+      {
+        "id": "C13",
+        "title": "Unknown plan type, no window: must say \"inconclusive\"",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": null,
+          "got": null,
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 35680
+      },
+      {
+        "id": "C14",
+        "title": "Employer plan, bariatric surgery: long letter with many names",
+        "leaked": [],
+        "identifiers": 9,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-04-24",
+          "got": "2027-04-24",
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 56110
+      },
+      {
+        "id": "C15",
+        "title": "Marketplace plan, mental health residential treatment",
+        "leaked": [],
+        "identifiers": 5,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-08",
+          "got": "2027-05-08",
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 45747
+      },
+      {
+        "id": "C16",
+        "title": "Employer plan, hearing aids not covered",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 4,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-10",
+          "got": "2027-05-10",
+          "ok": true
+        },
+        "category": {
+          "expected": "not_covered",
+          "got": "not_covered",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 38873
+      }
+    ],
+    "ranAt": "2026-11-29T19:19:39.107Z",
+    "environment": "Chrome/158.0.0.0 · engine firebase"
+  },
+  {
+    "label": "Rules + Gemini Nano (on-device): held-out set",
+    "cases": 8,
+    "identifiers": 34,
+    "leakedBaseline": 34,
+    "leaked": 0,
+    "casesWithLeak": 0,
+    "keepTotal": 23,
+    "lost": 0,
+    "gateBlocked": 0,
+    "deadlineOk": 8,
+    "categoryOk": 8,
+    "results": [
+      {
+        "id": "H01",
+        "title": "Employer plan, sleep study denied (prior auth)",
+        "leaked": [],
+        "identifiers": 5,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2026-12-31",
+          "got": "2026-12-31",
+          "ok": true
+        },
+        "category": {
+          "expected": "prior_authorization",
+          "got": "prior_authorization",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 39873
+      },
+      {
+        "id": "H02",
+        "title": "Marketplace plan, ambulance out of network",
+        "leaked": [],
+        "identifiers": 7,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-13",
+          "got": "2027-05-13",
+          "ok": true
+        },
+        "category": {
+          "expected": "out_of_network",
+          "got": "out_of_network",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 46343
+      },
+      {
+        "id": "H03",
+        "title": "Medicare Advantage, cataract surgery lens upgrade",
+        "leaked": [],
+        "identifiers": 4,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-01-16",
+          "got": "2027-01-16",
+          "ok": true
+        },
+        "category": {
+          "expected": "not_covered",
+          "got": "not_covered",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 44594
+      },
+      {
+        "id": "H04",
+        "title": "Employer plan, IVIG infusion experimental",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-02-08",
+          "got": "2027-02-08",
+          "ok": true
+        },
+        "category": {
+          "expected": "experimental",
+          "got": "experimental",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 39579
+      },
+      {
+        "id": "H05",
+        "title": "Medicaid, dental extraction not covered for adults",
+        "leaked": [],
+        "identifiers": 5,
+        "lost": [],
+        "keep": 2,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-01-14",
+          "got": "2027-01-14",
+          "ok": true
+        },
+        "category": {
+          "expected": "not_covered",
+          "got": "not_covered",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 38997
+      },
+      {
+        "id": "H06",
+        "title": "Hospital bill, upcoding dispute (unknown plan)",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": null,
+          "got": null,
+          "ok": true
+        },
+        "category": {
+          "expected": "coding_or_billing",
+          "got": "coding_or_billing",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 40350
+      },
+      {
+        "id": "H07",
+        "title": "Marketplace plan, GLP-1 drug denied (medical necessity)",
+        "leaked": [],
+        "identifiers": 4,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-16",
+          "got": "2027-05-16",
+          "ok": true
+        },
+        "category": {
+          "expected": "medical_necessity",
+          "got": "medical_necessity",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 36541
+      },
+      {
+        "id": "H08",
+        "title": "Employer plan, chiropractic visits over limit, with fax and website",
+        "leaked": [],
+        "identifiers": 3,
+        "lost": [],
+        "keep": 3,
+        "gateAllowed": true,
+        "deadline": {
+          "expected": "2027-05-17",
+          "got": "2027-05-17",
+          "ok": true
+        },
+        "category": {
+          "expected": "not_covered",
+          "got": "not_covered",
+          "ok": true
+        },
+        "entitySource": "rules + Gemini Nano",
+        "ms": 37892
+      }
+    ],
+    "ranAt": "2026-11-29T19:25:03.268Z",
+    "environment": "Chrome/158.0.0.0 · engine firebase"
+  }
+]

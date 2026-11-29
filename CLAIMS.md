@@ -19,7 +19,9 @@ submission, and isn't claimed until then. **NOT-CLAIMED:** we say this so nobody
 | On 4 synthetic Spanish-language letters, rules alone hide the planted names, IDs, dates and addresses, keep the clinical facts, and get the deadline, reason and plan type right | REPRODUCIBLE | `src/core/spanish.test.ts`. The letters were written together with the rules (not held out) and are not in the benchmark numbers. |
 | Spanish-language letters are handled as well as English ones | NOT-CLAIMED | The Spanish rules are new and lightly tested; see Known gaps in BENCHMARK-RESULTS.md. |
 | The Spanish text is professionally translated | NOT-CLAIMED | It was written for this project and not reviewed by a certified translator. |
-| Gemini Nano recall on the benchmark | PENDING | Benchmark tab in Chrome; results added to BENCHMARK-RESULTS.md with Chrome version |
+| With Gemini Nano, no planted identifier reached the cloud on the 24 letters (tuning 0/95, held-out 0/34), with all facts kept and all deadlines and reasons right | VERIFIED-LIVE (2026-11-29, one run) | Benchmark tab on the live app, Chrome 158.0.8127.38 on Windows 11; `docs/results/gemini-nano-2026-11-29.json`; BENCHMARK-RESULTS.md section 2 |
+| Gemini Nano always catches every identifier | NOT-CLAIMED | One run on one machine; model output can vary. The gate and the review screen stay in place. |
+| On-device reading is fast | NOT-CLAIMED | It took 36–96 s per letter (median 43 s) on the test machine. |
 | A real cloud-written appeal from de-identified text, with details restored on the device | VERIFIED-LIVE (2026-11-23) | Live site with App Check (reCAPTCHA Enterprise): Gemini wrote an ERISA appeal citing the CPT/ICD-10 codes and the plan's criterion; name, address and member ID were filled back in locally |
 | The free Gemini tier is always available | NOT-CLAIMED | It returns "high demand" errors in spikes; the app retries (3 per model, 2 models) and otherwise falls back to Gemini Nano or a template letter, and the ledger counts every attempt |
 | Overturn wins appeals | NOT-CLAIMED | We have no outcome data. It helps patients file a complete, on-time appeal. |

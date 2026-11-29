@@ -2,7 +2,7 @@
 
 **Appeal a health insurance denial. Your identity stays on your device.**
 
-![tests](https://img.shields.io/badge/tests-285%20%2B%209%20e2e%20passing-1f7a4d) ![held-out](https://img.shields.io/badge/held--out%20deadlines-8%2F8%20correct-1f7a4d) ![facts](https://img.shields.io/badge/clinical%20facts%20kept-80%2F80-1f7a4d) ![license](https://img.shields.io/badge/license-Apache--2.0-2457a6)
+![tests](https://img.shields.io/badge/tests-285%20%2B%209%20e2e%20passing-1f7a4d) ![held-out](https://img.shields.io/badge/held--out%20deadlines-8%2F8%20correct-1f7a4d) ![facts](https://img.shields.io/badge/clinical%20facts%20kept-80%2F80-1f7a4d) ![nano](https://img.shields.io/badge/with%20Gemini%20Nano-0%2F129%20identifiers%20leaked-1f7a4d) ![license](https://img.shields.io/badge/license-Apache--2.0-2457a6)
 
 Overturn is a web app for #BuildHybridAI 2026 built on **Firebase AI Logic hybrid inference**.
 Gemini Nano reads the denial letter **in Chrome, on the patient's device**. Code replaces
@@ -72,11 +72,13 @@ recorded during the step.
 Run `npm run eval` (rules-only layer, in Node) or open **Benchmark** in the app (adds Gemini Nano,
 in your own Chrome). Letters are synthetic; expected answers were written before the runs.
 
-| | Paste into a chatbot | Overturn, rules only, **held-out** letters |
-|---|---|---|
-| Identifiers that would reach the cloud | 34/34 | **7/34** (all names: after labels the rules don't use, like "Recipient:", or in running text) |
-| Clinical facts kept for the appeal | 23/23 | **23/23** |
-| Appeal deadline correct | n/a | **8/8** (including "unknown: we won't guess") |
+| Held-out letters | Paste into a chatbot | Overturn, rules only | **Overturn, rules + Gemini Nano** |
+|---|---|---|---|
+| Identifiers that would reach the cloud | 34/34 | 7/34 (all names: after labels the rules don't use, like "Recipient:", or in running text) | **0/34** |
+| Clinical facts kept for the appeal | 23/23 | 23/23 | **23/23** |
+| Appeal deadline correct | n/a | 8/8 (including "unknown: we won't guess") | **8/8** |
+
+Gemini Nano: one run on 2026-11-29 in Chrome 158 on Windows 11 (tuning set: 0/95 identifiers, 57/57 facts, 16/16 deadlines). Reading a letter on the device took 36–96 s on that machine. Details and raw JSON: [BENCHMARK-RESULTS.md](BENCHMARK-RESULTS.md).
 
 The rules-only numbers are the floor for browsers without Gemini Nano. The remaining misses are
 names our rules don't catch (after labels they don't use, like "Recipient:", or in running text such as "for Nadia Haddad"), which is the job of

@@ -55,13 +55,13 @@ Offline? **Stay offline** drafts the appeal with Gemini Nano. A **privacy ledger
 ## Measured results
 24 synthetic denial letters with 129 planted identifiers and 80 clinical facts. Expected answers were written before any run, and 8 letters were held out from rule development (the rules were never tuned on them).
 
-| | Paste into a chatbot | Overturn, rules only (held-out) |
-|---|---|---|
-| Identifiers that reach the cloud | 34/34 | **7/34** (all names) |
-| Clinical facts kept for the appeal | 23/23 | **23/23** |
-| Appeal deadline correct | n/a | **8/8** |
+| Held-out letters | Paste into a chatbot | Rules only | **Rules + Gemini Nano** |
+|---|---|---|---|
+| Identifiers that reach the cloud | 34/34 | 7/34 (all names) | **0/34** |
+| Clinical facts kept for the appeal | 23/23 | 23/23 | **23/23** |
+| Appeal deadline correct | n/a | 8/8 | **8/8** |
 
-The rules-only numbers are the floor for browsers without Gemini Nano. The misses are names in running text, which is the job of Nano and of the review screen. Judges can run the benchmark in their own Chrome from the **Benchmark** tab.
+With Gemini Nano (one run, Chrome 158 on Windows 11), no planted identifier reached the cloud on all 24 letters (0/129), with every fact kept. The rules-only numbers are the floor for browsers without Nano; the review screen is the last check. The honest cost: reading a letter on the device took 36–96 s on that machine. Judges can run the benchmark in their own Chrome from the **Benchmark** tab.
 
 ## Challenges we ran into
 - `PREFER_ON_DEVICE` is the obvious choice, and it would quietly upload raw letters whenever Nano isn't downloaded yet. Reading the SDK source changed our design.

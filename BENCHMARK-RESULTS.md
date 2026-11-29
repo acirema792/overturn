@@ -43,11 +43,25 @@ dispute. Rules call it `other`; the expected answer is `coding_or_billing`.
 and no window. There the correct answer is "not sure: we won't guess", and that's what Overturn
 said.
 
-## 2. Rules + Gemini Nano (on-device) · NOT YET RECORDED
+## 2. Rules + Gemini Nano (on-device) · VERIFIED-LIVE: one run, 2026-11-29
 
-This run needs desktop Chrome with Gemini Nano. Anyone can run it in the app's **Benchmark** tab:
-everything runs in the browser and nothing is sent. The results table and JSON download will be
-added here with the Chrome version and hardware. Until then, we make no claim about Nano's recall.
+Run in the live app's **Benchmark** tab (everything runs in the browser; nothing is sent) on
+**Chrome 158.0.8127.38, Windows 11 (24H2)**. Raw results: [`docs/results/gemini-nano-2026-11-29.json`](docs/results/gemini-nano-2026-11-29.json).
+
+| Metric | Paste into a chatbot | Tuning (16) | **Held-out (8)** |
+|---|---|---|---|
+| Identifiers that would reach the cloud | 129/129 | 0/95 | **0/34** |
+| Clinical facts kept for the appeal | all | 57/57 | **23/23** |
+| Appeal deadline correct (code-computed) | n/a | 16/16 | **8/8** |
+| Denial reason correct | n/a | 16/16 | **8/8** |
+
+- Gemini Nano found every name the rules miss (the 7 held-out leaks above), without hiding any
+  clinical fact. With Nano's reading, the denial reason is also right for H06 (8/8, rules alone 7/8).
+- **Speed:** reading one letter on the device took **36–96 s** (median 43 s) on this machine. That is
+  the cost of keeping the letter on the device; the cloud step afterwards took about 4 s.
+- **Limits:** one run on one machine. Gemini Nano's output can vary between runs and Chrome versions,
+  so this shows what Nano adds, not a guarantee; the egress gate and the review screen stay in place.
+  The held-out letters were never used to tune the prompts or the rules.
 
 ## 3. Robustness tests · REPRODUCIBLE: `npm test`
 
@@ -84,3 +98,4 @@ amounts, a medical-policy reference ("Medical Policy MP-204"), section and versi
 | 2026-11-20 | First frozen run | 7/34 |
 | 2026-11-20 | Audit round-1 fixes and verifier follow-ups (none derived from held-out cases) | 7/34 (unchanged) |
 | 2026-11-21 | Audit round-2 and round-3 fixes and verifier follow-ups (none derived from held-out cases) | 7/34 (unchanged) |
+| 2026-11-29 | First Gemini Nano run (Chrome 158, Windows 11), rules unchanged | rules 7/34; **rules + Nano 0/34** |

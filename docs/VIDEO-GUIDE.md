@@ -47,7 +47,7 @@ more than 4 GB of video memory, or 16 GB of RAM**, plus about **22 GB of free di
 ### A2. Run the Gemini Nano benchmark (about 5 minutes)
 1. Open a **new browser tab** (Ctrl+T on Windows, Cmd+T on Mac) and go to
    **https://acirema792.github.io/overturn/#/benchmark**.
-2. Click **Run with Gemini Nano (on this device)**. Wait until both tables appear (a few minutes).
+2. Click **Run with Gemini Nano (on this device)**. Wait until both tables appear: about **20 minutes** (each letter takes 35–95 s on the device). Do A3 and A4 in the other tab meanwhile.
 3. Click **Download results (JSON)**. Keep the file: its numbers go into BENCHMARK-RESULTS.md.
 4. **Leave this tab open and don't click another menu in it:** the results disappear if you navigate away.
    You'll film it in scene 11.
@@ -111,7 +111,8 @@ you can add a zoom or a box there). Speak calmly; the script is about 330 words.
 ### Scene 4 · 0:28–0:50 · Gemini Nano reads the letter on the device
 - **Click** the sample **"Employer plan, MRI denied as not medically necessary"**. The letter fills the box.
 - *Highlight* in the letter: **Maria L. Gonzalez**, **Member ID: NWH448812901**, the street address.
-- **Click** **Read it on this device**. Wait for the review screen.
+- **Click** **Read it on this device**. Reading takes **about 40–90 s** on the device: keep recording,
+  then **cut the wait in editing** and add a caption *"Gemini Nano reading on the device (≈45 s, sped up)"*.
 - *Highlight* the DevTools Network panel: **still empty** (no `generateContent` row).
 - *Highlight* the card **"Read by: Gemini Nano, on this device"**.
 - **Say:** *"This synthetic letter is full of identity. Gemini Nano reads it right here, in ONLY_ON_DEVICE
@@ -169,9 +170,10 @@ you can add a zoom or a box there). Speak calmly; the script is about 330 words.
 - Switch to the **Benchmark** browser tab (run in A2). *Highlight* the three stat tiles: **identifiers that
   would reach the cloud**, **clinical facts kept for the appeal**, **deadlines correct (code)**.
 - **Say:** *"On 24 synthetic denial letters with 129 planted identifiers, a chatbot would receive all of them.
-  Here's what reaches the cloud with Overturn and Gemini Nano, and the deadlines are computed by code. You can
-  run this benchmark in your own Chrome."*
-- Only say "every deadline is right" if the deadline tile shows **24/24**.
+  With Gemini Nano on this laptop, none reached the cloud, every clinical fact was kept, and every deadline
+  was right. You can run this benchmark in your own Chrome."*
+- Check the tiles first: say "none reached the cloud" only if they show **0/95** and **0/34** in your run
+  (the recorded run on Nov 29 did), and "every deadline" only if they show **16/16** and **8/8**.
 
 ### Scene 12 · 2:50–2:58 · Close
 - **Screen:** `overturn-end.mp4` (added in editing).
