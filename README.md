@@ -24,6 +24,10 @@ writes the appeal. The real details are filled back in on the device.
 | **The deadline, computed by code** | **Privacy ledger** |
 | ![Deadline card: the date and the days left, from the 180-day window the letter states](docs/img/3-deadline.png) | ![Privacy ledger: one plain-code step, 0 prompt bytes sent](docs/img/4-ledger.png) |
 
+**On a computer with Gemini Nano** (Chrome 158, Windows 11, Nov 29): two steps ran on the device (0 bytes sent), then one cloud request with 2,708 bytes of de-identified text:
+
+![Privacy ledger: Find personal details and Read the denial ran on this device with Gemini Nano (ONLY_ON_DEVICE, 0 bytes, 0 requests); Write the appeal ran in the cloud (PREFER_IN_CLOUD, gemini-3.5-flash-lite, 2,708 bytes, 1 request, 3.3 s)](docs/img/7-ledger-nano-and-cloud.png)
+
 <details><summary>En español</summary>
 
 ![The review screen in Spanish](docs/img/5-espanol.png)
