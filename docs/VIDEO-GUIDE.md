@@ -53,7 +53,7 @@ more than 4 GB of video memory, or 16 GB of RAM**, plus about **22 GB of free di
    You'll film it in scene 11.
 5. Write down the Chrome version (`chrome://version`, first line) and the computer model.
 
-### A3. Take the ledger screenshot (2 minutes)
+### A3. Take the ledger screenshot (2 minutes; already done on Nov 29, skip it)
 1. In the **first tab** (Appeal), click the MRI sample → **Read it on this device** → **Send the hidden
    version to Gemini**. Wait for **"Your appeal letter"**.
 2. Scroll to **Privacy ledger**. It should show **Find personal details** and **Read the denial** as
