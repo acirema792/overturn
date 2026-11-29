@@ -1,166 +1,184 @@
-# Overturn demo video: complete recording guide
+# Overturn demo video: final recording guide
 
-Goal: a **2:45** video (hard limit **3:00**, only the first 3 minutes are judged), English voice or
-English captions, **public on YouTube**, showing Overturn **working in Chrome on desktop**.
+**Goal:** one video of about **2:50**, hard limit **3:00** (judges only watch the first 3 minutes). English
+voice, English captions, **public on YouTube**, showing Overturn **working in Chrome on a computer with
+Gemini Nano**.
 
-What judges must see, in this order of importance:
-1. Gemini Nano reading the letter **on the device** (and the network panel staying quiet).
-2. The side-by-side **"what leaves your device"** view and the green **egress check**.
-3. The **cloud** writing the appeal from de-identified text, and the real details coming back **locally**.
-4. The **privacy ledger** and the **benchmark** numbers.
+**What judges must see, most important first:**
+1. Gemini Nano reading the letter **on the device**, with the network panel staying quiet.
+2. The side-by-side **"Check what leaves your device"** view and the green **egress check**.
+3. Gemini **in the cloud** writing the appeal from de-identified text, with the real details coming back **on the device**.
+4. The **privacy ledger**, the **offline** draft and the **benchmark** numbers.
 
----
+**Never fake anything:** no simulated engine (`?engine=sim`), no edited-in results, no real personal data.
+Every sample letter is synthetic.
 
-## Part A. Prepare (once, ~20 minutes, the day before)
+**Links**
+- Live app: https://acirema792.github.io/overturn/
+- Benchmark tab (open it in a separate browser tab): https://acirema792.github.io/overturn/#/benchmark
+- Code: https://github.com/acirema792/overturn
 
-### A1. Chrome with Gemini Nano
-1. Chrome on desktop, **version 139+** → `chrome://settings/help` → update → relaunch.
-2. Address bar → `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` → **Enabled** → **Relaunch**.
-3. Open the live app: **https://acirema792.github.io/overturn/**
-4. Click the sample chip **"Employer plan, MRI denied as not medically necessary"**.
-5. Click **Download Gemini Nano (once), then read**. Wait (several minutes, once). When the header pill
-   turns green and says **"Gemini Nano ready on this device"**, you're set. Click **Start over**.
-
-### A2. Run the benchmark with Nano (send the result to Claude)
-1. Click the **Benchmark** tab → **Run with Gemini Nano (on this device)**. Wait until both tables appear.
-2. Click **Download results (JSON)** → send the file to Claude (it fills the Nano row in the docs).
-3. Leave this tab open: you'll film it in scene 9.
-
-### A3. Screen and tools
-- Close other tabs and apps; turn off notifications (Do Not Disturb).
-- Browser window **maximised**, screen **1920×1080** if possible. Chrome zoom **110%** (Ctrl/Cmd + `+` once).
-- Hide the bookmarks bar: Ctrl/Cmd + Shift + B.
-- **DevTools network panel** (proof that on-device steps send nothing):
-  F12 → **Network** tab → filter box: `generateContent` → dock it **bottom**, about 20% of the height
-  (⋮ menu in DevTools → Dock side → bottom). Tick **Preserve log**. Click the 🚫 (clear) icon before scene 3.
-- Recorder: **OBS Studio** (free) or Loom or Win+G / Cmd+Shift+5. **1080p, 30 fps**, microphone on.
-- Cursor highlighting helps judges follow: OBS → add a "cursor highlight" filter, or on macOS use
-  Accessibility → Pointer size slightly larger.
-- Have this script open on a second screen or printed.
-
-### A4. Do one full dry run without recording
-The cloud step can be slow when Google's free tier is busy (the app retries, then falls back
-honestly). Do a dry run first; if the cloud answers within ~10 s, record right away.
+**Files from Claude** (in the video kit zip): `overturn-title.mp4` (opening card), `overturn-end.mp4`
+(closing card) and `sample-letter-specialty-drug.pdf` (a synthetic letter for the PDF scene).
 
 ---
 
-## Plan B: your computer can't run Gemini Nano
+## Part A. Set up the borrowed computer (about 45 minutes, once)
 
-Many computers can't (for example Intel Macs: Chrome reports the hardware as not eligible). **Never fake the
-Nano steps** (no simulated engine, no edited footage). Two honest options:
+The computer needs to be **an Apple Silicon Mac (M1 or later)**, or a **Windows/Linux PC with a GPU with
+more than 4 GB of video memory, or 16 GB of RAM**, plus about **22 GB of free disk** for the model.
 
-1. **Best:** record scenes 4 and 8d on an eligible computer for 15 minutes (an Apple Silicon Mac, or a
-   Windows/Linux PC with a GPU with more than 4 GB of video memory, or 16 GB of RAM), then edit them in.
-2. **Otherwise:** record the whole video on your computer and turn the missing model into a strength.
-   Replace these scenes:
+### A1. Chrome with Gemini Nano (10 to 30 minutes, mostly waiting)
+1. Install or update **Google Chrome**: open `chrome://settings/help` and wait for "Chrome is up to date".
+   Relaunch if asked.
+2. In the address bar, open `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`. Set it to
+   **Enabled**, then click **Relaunch**. (This is only needed for photos; the rest works without it.)
+3. Open **https://acirema792.github.io/overturn/**.
+4. Check the pills at the top right:
+   - **Green "Gemini Nano ready on this device"**: done, go to A2.
+   - **Orange "Gemini Nano can be downloaded"**: click the sample **"Employer plan, MRI denied as not
+     medically necessary"**, then **Download Gemini Nano (once), then read**. Wait (often 5 to 20 minutes)
+     until the pill turns green. Then click **Start over**.
+   - **"Gemini Nano not available in this browser"**: this computer isn't eligible. Open
+     `chrome://on-device-internals` and send Claude a screenshot.
+5. Check the cloud too: there must be a blue **"Cloud: gemini-3.5-flash-lite"** pill and **no** orange
+   **"Cloud blocked in this browser"** pill. (If you see "blocked": no VPN, no incognito, use a normal profile.)
 
-**Scene 4B · 0:35–0:55 · No Nano here, and nothing leaks anyway**
-- *Highlight* the header pill **"Gemini Nano not available in this browser"**.
-- **Click** the MRI sample → **Hide my details on this device**. *Highlight* the network panel: **no
-  `generateContent` row**.
-- Say: *"This laptop can't run Gemini Nano. In Firebase AI Logic 13.4, even ONLY_ON_DEVICE requests go to
-  the cloud when the on-device model is missing, so Overturn checks first and fails closed: the raw letter
-  never leaves. Code hides the identity here instead. On a laptop with Nano, Gemini Nano reads the letter
-  first."*
-- Optional, 3 seconds: show `src/ai/firebaseEngine.ts` around the `deviceAvailability() === 'unavailable'`
-  check (the guard), or FEEDBACK.md section 1.
+### A2. Run the Gemini Nano benchmark (about 5 minutes; send the result to Claude)
+1. Open a **new browser tab** (Ctrl+T on Windows, Cmd+T on Mac) and go to
+   **https://acirema792.github.io/overturn/#/benchmark**.
+2. Click **Run with Gemini Nano (on this device)**. Wait until both tables appear (a few minutes).
+3. Click **Download results (JSON)**. Keep the file and send it to Claude later.
+4. **Leave this tab open and don't click another menu in it:** the results disappear if you navigate away.
+   You'll film it in scene 11.
+5. Write down the Chrome version (`chrome://version`, first line) and the computer model.
 
-**Scene 8d:** skip it ("Stay offline" needs Nano). Use **Scene 8e (PDF and Español)** instead.
+### A3. Take the ledger screenshot (2 minutes; send it to Claude)
+1. In the **first tab** (Appeal), click the MRI sample → **Read it on this device** → **Send the hidden
+   version to Gemini**. Wait for **"Your appeal letter"**.
+2. Scroll to **Privacy ledger**. It should show **Find personal details** and **Read the denial** as
+   **On this device · ONLY_ON_DEVICE**, then **Write the appeal · Cloud · PREFER_IN_CLOUD**.
+3. Take a screenshot of just the ledger: **Cmd+Shift+4** (Mac) or **Win+Shift+S** (Windows). Save it as
+   `ledger-nano-and-cloud.png`.
+4. Click **Start a new letter**.
 
-**Scene 9:** on the Benchmark tab click **Run rules only** (the Nano button is disabled without Nano) and say
-*"rules only, the floor for computers without Nano"*.
+### A4. Screen, tools and the network panel (10 minutes)
+1. Close other apps and tabs (keep only the Appeal tab and the Benchmark tab). Turn on **Do Not Disturb**.
+2. Maximise Chrome. Set the zoom to **110%** (Ctrl/Cmd and `+` once). Hide the bookmarks bar
+   (Ctrl/Cmd+Shift+B).
+3. Open **DevTools** in the Appeal tab: **F12** (Windows) or **Cmd+Option+I** (Mac).
+   - Click the **Network** tab.
+   - In the **Filter** box, type `generateContent`.
+   - Tick **Preserve log**.
+   - Dock DevTools at the **bottom** (⋮ menu in DevTools → **Dock side** → the bottom icon), about 20% of
+     the screen height.
+4. Copy `sample-letter-specialty-drug.pdf` from the kit to the **Desktop** (for scene 10).
+5. **Recorder:**
+   - **Mac:** Cmd+Shift+5 → **Record Entire Screen** → **Options** → Microphone: the built-in mic.
+   - **Windows:** **Win+Alt+R** (Xbox Game Bar records the Chrome window), or Clipchamp → Record →
+     Screen + Microphone.
+   - 1080p if you can choose.
+6. Keep this guide open on your phone or printed.
 
-Everything else (the deadline, what leaves the device, the cloud appeal, the ledger) works the same.
+### A5. One full dry run, without recording (5 minutes)
+Go through scenes 3 to 11 once without speaking. If the cloud answers within about 10 seconds, record right
+away. Before recording: **Start a new letter**, and in DevTools click 🚫 (**Clear network log**).
 
-## Part B. The script, scene by scene
+---
 
-Times are targets. **Bold** = what you click. *Highlight* = point the cursor at it and pause 1–2 s
-(or add a box/zoom in editing).
+## Part B. The script, scene by scene (total about 2:50)
 
-### Scene 1 · 0:00–0:12 · The problem (title card)
-- Screen: the title card (Claude sends `title.mp4`), or the app home page.
-- Say: *"Health insurers on HealthCare.gov denied nearly one in five in-network claims in 2024.
-  Fewer than one in a hundred of those denials were appealed."*
+**Bold** = what you click. *Highlight* = point the cursor at it and hold still 1 to 2 seconds (in editing
+you can add a zoom or a box there). Speak calmly; the script is about 330 words.
 
-### Scene 2 · 0:12–0:25 · Why people don't appeal
-- Screen: app home, top of the page.
+### Scene 1 · 0:00–0:08 · Title card
+- **Screen:** `overturn-title.mp4` (added in editing).
+- **Say:** *"Health insurers on HealthCare.gov denied nearly one in five in-network claims in 2024. Fewer
+  than one in a hundred of those denials were appealed."*
+
+### Scene 2 · 0:08–0:18 · Why people don't appeal
+- **Screen:** the Appeal tab, top of the page.
 - *Highlight* the tagline **"Appeal a health insurance denial. Your identity stays on your device."**
-- Say: *"Appeals are hard to write, the deadline is buried in the letter, and the easy helper, a
-  cloud chatbot, asks for your name, member ID and diagnosis. Overturn works differently."*
+- **Say:** *"Appeals are hard to write, the deadline is buried in the letter, and the easy helper, a cloud
+  chatbot, asks for your name, member ID and diagnosis."*
 
-### Scene 3 · 0:25–0:35 · Hybrid in one sentence
-- *Highlight* the green pill **"Gemini Nano ready on this device"**, then the blue pill **"Cloud: gemini-…"**.
-- Say: *"It's built on Firebase AI Logic hybrid inference: Gemini Nano in Chrome for everything that
-  sees your identity, and the cloud only for the argument."*
+### Scene 3 · 0:18–0:28 · Hybrid in one sentence
+- *Highlight* the green pill **"Gemini Nano ready on this device"**, then the blue pill
+  **"Cloud: gemini-3.5-flash-lite"**.
+- **Say:** *"Overturn is built on Firebase AI Logic hybrid inference: Gemini Nano in Chrome for everything
+  that sees your identity, and the cloud only for the argument."*
 
-### Scene 4 · 0:35–0:55 · Nano reads the letter on the device
-- **Click** the sample chip **"Employer plan, MRI denied…"**. The letter fills the box.
-- *Highlight* in the letter: **Maria L. Gonzalez**, **Member ID: NWH448812901**, the address.
-- **Click** **Read it on this device**.
-- *Highlight* the DevTools network panel: **no new `generateContent` row**.
-- Say: *"This synthetic letter is full of identity. Gemini Nano reads it here, on my laptop, in
-  ONLY_ON_DEVICE mode. Watch the network panel: nothing goes out."*
+### Scene 4 · 0:28–0:50 · Gemini Nano reads the letter on the device
+- **Click** the sample **"Employer plan, MRI denied as not medically necessary"**. The letter fills the box.
+- *Highlight* in the letter: **Maria L. Gonzalez**, **Member ID: NWH448812901**, the street address.
+- **Click** **Read it on this device**. Wait for the review screen.
+- *Highlight* the DevTools Network panel: **still empty** (no `generateContent` row).
+- *Highlight* the card **"Read by: Gemini Nano, on this device"**.
+- **Say:** *"This synthetic letter is full of identity. Gemini Nano reads it right here, in ONLY_ON_DEVICE
+  mode. Watch the network panel: nothing goes out."*
 
-### Scene 5 · 0:55–1:10 · The deadline, computed by code
-- Top of the review screen, *highlight* the **Appeal deadline** card:
-  **"Mon, April 26, 2027 · 157 days left"** (days left depends on the day you record), then
-  **"Your letter says you have 180 days to appeal"**, then **Add to calendar (.ics)**.
-- Say: *"The appeal deadline is computed by code from the letter and the federal rules, not guessed
-  by a model. One click puts it in my calendar."*
+### Scene 5 · 0:50–1:02 · The deadline, computed by code
+- *Highlight* the **Appeal deadline** card: **"Mon, April 26, 2027"**, the **days left** (it depends on the
+  day you record), **"Your letter says you have 180 days to appeal."**, then **Add to calendar (.ics)**.
+- **Say:** *"The deadline is computed by code from the letter and federal rules, not guessed by a model.
+  One click adds it to my calendar."*
 
-### Scene 6 · 1:10–1:35 · What leaves the device
+### Scene 6 · 1:02–1:25 · What leaves the device
 - Scroll to **"Check what leaves your device"**.
-- *Highlight* the left pane, **"Your letter (stays here)"**: the coloured highlights (green = Gemini Nano, yellow = rules).
-- Move to the right pane, **"What the cloud model will see"** (blue): *highlight* `[PERSON_1]`, `[MEMBER_ID_1]`, `[DATE_1]`.
-- *Highlight* the green badge **"Egress check passed: no known or detectable identifiers…"**.
-- Say: *"Every name, ID, address and date becomes a placeholder. On the right is exactly what the
-  cloud will see. And a plain-code gate blocks the request if anything identifying is still in it."*
+- *Highlight* the left pane **"Your letter (stays here)"** and the legend **"Highlighted by: Gemini Nano ·
+  rules · …"** (green = found by Gemini Nano).
+- Move to the right pane **"What the cloud model will see"** (blue): *highlight* `[PERSON_1]`,
+  `[MEMBER_ID_1]`, `[DATE_1]`.
+- *Highlight* the green badge **"Egress check passed: no known or detectable identifiers in … bytes."**
+- **Say:** *"Every name, ID, address and date becomes a placeholder. On the right is exactly what the cloud
+  will see, and a plain-code gate blocks the request if anything identifying is still in it."*
 
-### Scene 7 · 1:35–1:45 · You stay in control
-- Click in **"…or type text to hide"**, type `Northwind`, press **Enter**.
-- *Highlight*: the right pane updates; a chip **"Northwind" ✕** appears under **Hidden by you**.
-- Say: *"I can hide anything else with one click, or by typing it."*
+### Scene 7 · 1:25–1:33 · You stay in control
+- Click in the box **"…or type text to hide"**, type `Northwind`, press **Enter**.
+- *Highlight*: the right pane updates and **"Hidden by you:"** shows a **Northwind ✕** chip.
+- **Say:** *"I can hide anything else with one click, or by typing it."*
 
-### Scene 8a · 1:45–1:55 · The privacy ledger
-- Scroll to **Privacy ledger**. *Highlight* the rows **Find personal details** and **Read the denial**:
-  **On this device · ONLY_ON_DEVICE · 0 bytes · 0 requests**.
-- Say: *"The privacy ledger shows where every step ran. So far, zero bytes have left this device."*
+### Scene 8 · 1:33–1:41 · The privacy ledger, before the cloud
+- Scroll to **Privacy ledger**. *Highlight* **Find personal details** and **Read the denial**:
+  **On this device · ONLY_ON_DEVICE · 0 prompt bytes · 0 Gemini requests**.
+- **Say:** *"The privacy ledger shows where every step ran. So far, zero bytes have left this device."*
 
-### Scene 8b · 1:55–2:15 · The cloud writes the appeal
+### Scene 9 · 1:41–2:10 · The cloud writes the appeal
 - Scroll up, **click** **Send the hidden version to Gemini**.
 - *Highlight* DevTools: **one** `generateContent` request appears.
-- On the result page, *highlight* in **Your appeal letter**: the real name and **Member ID: NWH448812901**.
-- Say: *"Only the de-identified text goes to Gemini in the cloud, which writes the appeal. My real
-  name and member ID are filled back in here, on the device. The cloud never sees the finished letter."*
+- On the result page, *highlight* in **"Your appeal letter"**: the real name **Maria L. Gonzalez** and
+  **Member ID: NWH448812901**.
+- Scroll the right column: *highlight* **Strongest arguments**, **Gather this evidence** (tick one box) and
+  **Ask your doctor**.
+- Scroll to the ledger: *highlight* **Write the appeal · Cloud · PREFER_IN_CLOUD · gemini-3.5-flash-lite ·
+  … bytes · 1 request**.
+- **Say:** *"Only the de-identified text goes to Gemini in the cloud, which writes the appeal, the arguments,
+  an evidence checklist and questions for my doctor. My real name and member ID are put back here, on the
+  device. The ledger shows the one cloud step and exactly how many bytes it sent."*
 
-### Scene 8c · 2:15–2:25 · What else you get
-- Scroll the right column: **Strongest arguments**, **Gather this evidence** (tick one box), **Ask your doctor**.
-- Scroll to the ledger, *highlight* the row **Write the appeal · Cloud · PREFER_IN_CLOUD · N bytes**.
-- Say: *"Arguments, an evidence checklist and questions for my doctor, and the ledger shows the one
-  cloud step with exactly how many bytes it sent."*
+### Scene 10 · 2:10–2:35 · Offline, PDF and Español
+- **Offline (15 s):** turn **Wi-Fi off**. **Click** **Start a new letter** → the MRI sample → **Read it on
+  this device** → **Stay offline: draft on this device**. *Highlight* the appeal letter appearing.
+  **Say:** *"Offline, the same SDK drafts the appeal with Gemini Nano. Nothing leaves."* Turn **Wi-Fi back on**.
+- **PDF (5 s):** **Start a new letter** → **Open a PDF** → choose `sample-letter-specialty-drug.pdf` on the
+  Desktop. The text appears in the box. **Say:** *"A PDF is read right here, nothing is uploaded."*
+- **Español (5 s):** click **Español** at the top. *Highlight* the Spanish screen. **Say:** *"And it works in
+  Spanish. The appeal letter stays in English for the insurer."* Click **English** again.
 
-### Scene 8d (optional, strong) · 2:25–2:35 · Offline
-- Turn **Wi-Fi off**. **Start a new letter** → sample → **Read it on this device** → **Stay offline: draft on this device**.
-- Say: *"Offline, the same SDK drafts the appeal with Gemini Nano. Nothing leaves."*
-- Turn Wi-Fi back on.
+### Scene 11 · 2:35–2:50 · The proof
+- Switch to the **Benchmark** browser tab (run in A2). *Highlight* the three stat tiles: **identifiers that
+  would reach the cloud**, **clinical facts kept for the appeal**, **deadlines correct (code)**.
+- **Say:** *"On 24 synthetic denial letters with 129 planted identifiers, a chatbot would receive all of them.
+  Here's what reaches the cloud with Overturn and Gemini Nano, and the deadlines are computed by code. You can
+  run this benchmark in your own Chrome."*
+- Only say "every deadline is right" if the deadline tile shows **24/24**.
 
-### Scene 8e (optional, use instead of 8d if short on time) · 10 s · PDF and Español
-- **Start a new letter** → **Open a PDF** → pick a PDF of a sample letter (print one of the samples to PDF
-  beforehand). The text appears in the box: *"A PDF is read right here with pdf.js; nothing is uploaded."*
-- Click **Español** in the top bar: the whole screen switches. Say: *"And it works in Spanish, for the many
-  patients who read Spanish first. The appeal letter stays in English for the insurer."*
-- Click **English** again before scene 9.
+### Scene 12 · 2:50–2:58 · Close
+- **Screen:** `overturn-end.mp4` (added in editing).
+- **Say:** *"Overturn. Your appeal. Your identity stays on your device."*
 
-### Scene 9 · 2:35–2:50 · The proof
-- Switch to the **Benchmark** tab (already run in A2). *Highlight* the stat tiles: identifiers that
-  would reach the cloud, clinical facts kept, deadlines correct.
-- Say: *"On 24 synthetic denial letters with 129 planted identifiers, a chatbot would receive all of
-  them. Here's what reaches the cloud with Overturn, and every deadline is right. You can run this
-  benchmark in your own Chrome."*
-
-### Scene 10 · 2:50–2:58 · Close
-- End card (Claude sends `end.mp4`) or the app home with the URL visible.
-- Say: *"Overturn. Your appeal. Your identity stays on your device."*
+**Short on time?** Cut in this order: the PDF and Español part of scene 10, then scene 7, then the offline part
+of scene 10. Never cut scenes 4, 6 or 9.
 
 ---
 
@@ -168,22 +186,36 @@ Times are targets. **Bold** = what you click. *Highlight* = point the cursor at 
 
 | What happens | What to do |
 |---|---|
-| The cloud step takes long (Google's free tier is busy) | Keep talking over it. If it takes over ~20 s, stop, wait a minute, re-record only scene 8b. |
-| "Here is a template letter instead" appears | That's the honest fallback. Re-record scene 8b later; don't publish a take that hides it. |
-| Nano pill isn't green | Redo A1. If Nano won't download on your machine, record with **Hide my details now (rules only)** and say "this machine has no Gemini Nano, so on-device rules are used". |
-| You mis-click | Keep going; cut it in editing. |
+| The cloud step takes long, or "Google's free Gemini tier is busy. Trying again…" | Keep talking. If it takes more than about 20 s, stop, wait a minute, re-record scene 9 only. |
+| "Here is a template letter instead" appears | That's the honest fallback. Re-record scene 9; don't publish a take that hides it. |
+| The Nano pill isn't green | Redo A1. |
+| "Cloud blocked in this browser" | Turn off the VPN, use a normal (not incognito) Chrome profile, reload. |
+| The Benchmark tab lost its results | Click **Run with Gemini Nano (on this device)** again and wait. |
+| You mis-click | Keep going and cut it in editing. |
 
-## Part D. Editing (10 minutes, CapCut / Clipchamp / iMovie)
+## Part D. Editing (about 20 minutes: iMovie, CapCut or Clipchamp)
 
-1. Put `title.mp4` first and `end.mp4` last (Claude sends both, 1080p).
-2. Add **zoom-ins** (1.3–1.5×) on scenes 5, 6 and 8b; add a **box highlight** on the egress badge and the ledger rows.
-3. Add **English captions** (auto-captions are fine; fix "Gemini Nano", "ONLY_ON_DEVICE", "Overturn").
+1. Put `overturn-title.mp4` first and `overturn-end.mp4` last.
+2. Add **zoom-ins** (1.3 to 1.5×) on scenes 4 (network panel), 5 (deadline), 6 (right pane and badge) and 9
+   (the one request and the restored name). Add a **box highlight** on the egress badge and the ledger rows.
+3. Add **English captions** (auto-captions are fine; fix "Gemini Nano", "ONLY_ON_DEVICE", "Overturn",
+   "Firebase AI Logic").
 4. Trim pauses so the total is **under 3:00**. Export **1080p MP4**.
-5. **Never** show: the Firebase console, any key or token, real personal data.
+5. Never show: the Firebase console, any key or token, real personal data, the computer owner's files.
 
-## Part E. Upload
+## Part E. Upload to YouTube (10 minutes)
 
-- YouTube → Create → Upload → **Visibility: Public**.
-- Title: `Overturn: appeal a health insurance denial, your identity stays on your device (#BuildHybridAI)`
-- Description: the first two lines of the README, plus the live URL and `https://github.com/acirema792/overturn`.
-- Send Claude the YouTube link.
+1. https://studio.youtube.com → **Create** → **Upload videos** → choose the MP4.
+2. **Title:** `Overturn: appeal a health insurance denial, your identity stays on your device (#BuildHybridAI)`
+3. **Description:**
+   ```
+   Overturn helps patients appeal a health insurance denial without uploading their identity.
+   Gemini Nano reads the letter on the device (Firebase AI Logic hybrid inference); only de-identified
+   text goes to Gemini in the cloud, and the real details are put back on the device.
+
+   Live app: https://acirema792.github.io/overturn/
+   Code: https://github.com/acirema792/overturn
+   Built for #BuildHybridAI 2026. All sample letters are synthetic. Not legal or medical advice.
+   ```
+4. **Audience:** "No, it's not made for kids". **Visibility: Public**. **Publish**.
+5. Copy the link (`https://youtu.be/...`) and send it to Claude.
